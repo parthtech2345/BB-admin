@@ -126,7 +126,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Dynamic Host Resolution for canonical and fallback URLs (works seamlessly across localhost & live production)
-    const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || 'localhost:4036';
+    const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || 'localhost:3005';
     const proto = host.includes('localhost') || host.includes('127.0.0.1') ? 'http' : 'https';
     const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.businessbulletin.in';
     const siteUrl = `${proto}://${host}`;

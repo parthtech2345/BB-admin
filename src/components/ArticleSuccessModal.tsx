@@ -26,14 +26,14 @@ export default function ArticleSuccessModal({
   if (!isOpen || !article) return null;
 
   // Compute public live article URL
-  // The public website runs on port 3000 (or uses the public host)
+  // The public website runs on port 3004 (or uses the public host)
   const getPublicArticleUrl = () => {
     const articleIdentifier = article.slug || article.id;
     if (typeof window !== 'undefined') {
       const hostname = window.location.hostname;
-      // In local dev, admin is typically on 4036/3001, website is on 3000
+      // In local dev, admin is typically on 3005, website is on 3004
       if (hostname === 'localhost' || hostname === '127.0.0.1') {
-        return `http://${hostname}:3000/article/${articleIdentifier}`;
+        return `http://${hostname}:3004/article/${articleIdentifier}`;
       }
       // In production / same host, or subdomains:
       // If admin is admin.businessbullet.com, public site is businessbullet.com
